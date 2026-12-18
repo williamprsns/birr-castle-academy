@@ -19,9 +19,9 @@ import { useReveal } from './useReveal';
 import { EnquiryForm } from './components/EnquiryForm';
 
 const nav = [
+  { href: '#learning', label: 'Learning' },
   { href: '#why-birr', label: 'Why Birr' },
   { href: '#programme', label: 'Programme' },
-  { href: '#learning', label: 'Learning' },
   { href: '#care', label: 'Care' },
   { href: '#ireland', label: 'Ireland' },
 ];
@@ -168,7 +168,7 @@ function Discover() {
             Go beyond<br />the classroom.
           </h2>
           <p className="max-w-lg text-lg leading-relaxed text-ink/75">
-            A place where science, history and innovation come together. Students learn through practical science, fieldwork, specialist-led sessions and team challenges, using the Castle, its gardens and its collections as their classroom.
+            A place where science, history and innovation come together, and where the Castle, its gardens and its collections become the students' classroom.
           </p>
         </div>
         <div className="mt-16 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
@@ -427,7 +427,7 @@ function Experts() {
 
 function Learning() {
   return (
-    <section id="learning" className="bg-cream py-24 md:py-32">
+    <section id="learning" className="bg-white py-24 md:py-32">
       <div className="mx-auto grid max-w-7xl gap-16 px-5 md:grid-cols-[1fr_1.2fr] md:px-10">
         <div className="reveal">
           <p className="eyebrow">How students learn</p>
@@ -445,7 +445,7 @@ function Learning() {
             </p>
             <ol className="mt-8 grid grid-cols-2 gap-px bg-ink/10">
               {projectThemes.map((t, i) => (
-                <li key={t} className="bg-cream p-6">
+                <li key={t} className="bg-white p-6">
                   <span className="font-display text-3xl text-gold/70">{i + 1}</span>
                   <p className="mt-2 font-display text-2xl text-slate-ink">{t}</p>
                 </li>
@@ -640,6 +640,7 @@ export default function App() {
       <main>
         <Hero />
         <Discover />
+        <Learning />
         <Stats />
         <Whirlpool />
         <Legacy />
@@ -647,7 +648,6 @@ export default function App() {
         <Programme />
         <Gallery />
         <Experts />
-        <Learning />
         <China />
         <Care />
         <Ireland />
