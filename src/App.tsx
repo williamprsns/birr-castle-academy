@@ -95,18 +95,21 @@ function Hero() {
         className="hero-img absolute inset-0 h-full w-full object-cover"
         fetchPriority="high"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-ink/60 via-slate-ink/10 to-slate-ink/90" />
+      <div className="absolute inset-0 bg-gradient-to-b from-slate-ink/55 via-slate-ink/5 to-slate-ink/85" />
+      {/* Soft shade rising from the bottom-left behind the text, so it reads on bright skies and pale stone. */}
+      <div className="hero-scrim absolute inset-0" aria-hidden="true" />
       <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-16 md:px-10 md:pb-24">
-        <p className="fade-up text-xs md:text-sm tracking-[0.35em] uppercase text-gold-soft">
-          Birr Academy at Birr Castle · Science &amp; Discovery Academic Programme
+        <p className="hero-eyebrow fade-up text-sm md:text-base font-medium tracking-[0.3em] uppercase">
+          <span className="block">Birr Academy at Birr Castle</span>
+          <span className="mt-1 block">Science &amp; Discovery Academic Programme</span>
         </p>
-        <h1 className="fade-up delay-1 mt-5 max-w-4xl font-display text-5xl leading-[1.02] text-cream md:text-8xl">
+        <h1 className="hero-text fade-up delay-1 mt-5 max-w-4xl font-display text-5xl leading-[1.02] text-cream md:text-8xl">
           Ten days to discover more.
         </h1>
-        <p className="fade-up delay-2 mt-6 max-w-xl text-lg text-cream/85 md:text-xl">
+        <p className="hero-text fade-up delay-2 mt-6 max-w-xl text-lg text-cream/90 md:text-xl">
           Birr Castle's first international programme, for ambitious, high-achieving students from China, aged 13 to 18.
         </p>
-        <div className="fade-up delay-3 mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-gold/40 pt-6 text-xs tracking-[0.25em] uppercase text-cream/80">
+        <div className="fade-up delay-3 mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 hero-text border-t border-gold/60 pt-6 text-xs md:text-sm tracking-[0.22em] uppercase text-cream/90">
           <span>{programme.dates}</span>
           <span>Ten days · nine nights</span>
           <span>Exclusive to 15 students</span>
