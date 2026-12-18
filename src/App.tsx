@@ -1,22 +1,27 @@
 import { useEffect, useState } from 'react';
 import {
+  atAGlance,
   contacts,
+  culture,
   days,
+  expertise,
   discoveries,
-  experts,
   img,
   included,
+  programme,
+  projectThemes,
   stats,
   takeHome,
   whyIreland,
   type Tile,
 } from './content';
 import { useReveal } from './useReveal';
+import { EnquiryForm } from './components/EnquiryForm';
 
 const nav = [
-  { href: '#discover', label: 'Discover' },
+  { href: '#why-birr', label: 'Why Birr' },
   { href: '#programme', label: 'Programme' },
-  { href: '#people', label: 'People' },
+  { href: '#learning', label: 'Learning' },
   { href: '#care', label: 'Care' },
   { href: '#ireland', label: 'Ireland' },
 ];
@@ -37,10 +42,11 @@ function Header() {
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 md:px-10">
-        <a href="#top" className="flex items-center gap-3 text-cream" aria-label="Birr Castle Academy, home">
+        <a href="#top" className="flex items-center gap-3 text-cream" aria-label="Birr Academy at Birr Castle, home">
           <img src="/img/crest.png" alt="" className="h-10 w-10 object-contain" />
-          <span className="font-display text-lg leading-none tracking-[0.18em] uppercase">
-            Birr Castle <span className="text-gold-soft">Academy</span>
+          <span className="font-display leading-none">
+            <span className="block text-lg tracking-[0.18em] uppercase">Birr Academy</span>
+            <span className="block text-sm italic text-gold-soft">at Birr Castle</span>
           </span>
         </a>
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
@@ -92,19 +98,19 @@ function Hero() {
       <div className="absolute inset-0 bg-gradient-to-b from-slate-ink/60 via-slate-ink/10 to-slate-ink/90" />
       <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-16 md:px-10 md:pb-24">
         <p className="fade-up text-xs md:text-sm tracking-[0.35em] uppercase text-gold-soft">
-          The Birr Castle Science &amp; Discovery Academic Programme
+          Birr Academy at Birr Castle · Science &amp; Discovery Academic Programme
         </p>
         <h1 className="fade-up delay-1 mt-5 max-w-4xl font-display text-5xl leading-[1.02] text-cream md:text-8xl">
           Ten days to discover more.
         </h1>
         <p className="fade-up delay-2 mt-6 max-w-xl text-lg text-cream/85 md:text-xl">
-          Experience more, and see what's possible. A residential programme for ambitious, high-achieving students from China.
+          Birr Castle's first international programme, for ambitious, high-achieving students from China, aged 13 to 18.
         </p>
         <div className="fade-up delay-3 mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-gold/40 pt-6 text-xs tracking-[0.25em] uppercase text-cream/80">
-          <span>10 days · 9 nights</span>
-          <span>Maximum 15 students</span>
+          <span>{programme.dates}</span>
+          <span>Ten days · nine nights</span>
+          <span>Exclusive to 15 students</span>
           <span>Residential</span>
-          <span>County Offaly, Ireland</span>
         </div>
       </div>
       <a href="#discover" aria-label="Scroll to discover" className="scroll-cue absolute bottom-6 left-1/2 z-10 -translate-x-1/2 text-cream/70">
@@ -159,7 +165,7 @@ function Discover() {
             Go beyond<br />the classroom.
           </h2>
           <p className="max-w-lg text-lg leading-relaxed text-ink/75">
-            At Birr Castle, scientific discovery has shaped history and still inspires research today. The Castle, its gardens and its collections become the students' classroom.
+            A place where science, history and innovation come together. Students learn through practical science, fieldwork, specialist-led sessions and team challenges, using the Castle, its gardens and its collections as their classroom.
           </p>
         </div>
         <div className="mt-16 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
@@ -213,7 +219,7 @@ function Stats() {
 function Whirlpool() {
   return (
     <section className="relative overflow-hidden bg-black text-cream">
-      <img src={img('whirlpool-drawing')} alt="Lord Rosse's drawing of the Whirlpool galaxy, made with the Great Telescope" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-70 slow-zoom" />
+      <img src={img('whirlpool-drawing')} alt="The 3rd Earl of Rosse's drawing of the Whirlpool Galaxy, made with the Great Telescope" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-70 slow-zoom" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-transparent" />
       <div className="relative mx-auto max-w-7xl px-5 py-32 md:px-10 md:py-48">
         <div className="reveal max-w-xl">
@@ -222,7 +228,7 @@ function Whirlpool() {
             In a field in Ireland, the spiral form of distant nebulae was first seen.
           </h2>
           <p className="mt-6 text-cream/80 leading-relaxed">
-            Through the Great Telescope, Lord Rosse drew the spiral form of distant nebulae, objects we now know include galaxies. This is his drawing of the Whirlpool.
+            Through the Great Telescope, the 3rd Earl of Rosse identified the spiral form of distant nebulae, now known to be galaxies. This is his drawing of the Whirlpool Galaxy.
           </p>
           <blockquote className="mt-10 border-l border-gold pl-5 font-display text-2xl italic text-cream/90">
             “The cradle of modern type astronomy.”
@@ -236,16 +242,21 @@ function Whirlpool() {
 
 function Legacy() {
   const people = [
-    { image: 'third-earl', name: 'William Parsons, 3rd Earl of Rosse', note: 'Built the Leviathan of Parsonstown' },
-    { image: 'mary-rosse', name: 'Mary, Countess of Rosse', note: 'Pioneer of early photography' },
-    { image: 'turbine-gallery', name: 'Sir Charles Parsons', note: 'Inventor of the steam turbine' },
+    { image: 'third-earl', name: 'William Parsons, 3rd Earl of Rosse', note: 'Built the Great Telescope, completed in 1845' },
+    { image: 'mary-rosse', name: 'Mary, Countess of Rosse', note: 'Pioneered early photography' },
+    { image: 'turbine-gallery', name: 'Sir Charles Parsons', note: 'Transformed engineering through the steam turbine' },
   ];
   return (
-    <section className="bg-cream py-24 md:py-32">
+    <section id="why-birr" className="bg-cream py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-10">
-        <div className="reveal max-w-2xl">
-          <p className="eyebrow">Why Birr</p>
-          <h2 className="mt-4 font-display text-4xl leading-tight text-slate-ink md:text-6xl">Four centuries of one family, and a habit of discovery.</h2>
+        <div className="reveal grid gap-8 md:grid-cols-2 md:items-end">
+          <div>
+            <p className="eyebrow">Why Birr</p>
+            <h2 className="mt-4 font-display text-4xl leading-tight text-slate-ink md:text-6xl">At Birr since 1620, and a habit of discovery.</h2>
+          </div>
+          <p className="text-lg leading-relaxed text-ink/75">
+            Birr Academy is Birr Castle's first international programme, building on its established education programmes for Irish schools. Across more than 400 years, the Parsons family has made discoveries in astronomy, photography and engineering that changed the way we understand the world.
+          </p>
         </div>
         <div className="mt-14 grid gap-8 md:grid-cols-3">
           {people.map((p, i) => (
@@ -260,9 +271,37 @@ function Legacy() {
             </figure>
           ))}
         </div>
-        <p className="reveal mt-14 max-w-3xl text-lg leading-relaxed text-ink/75">
-          The family also carried out pioneering measurements of heat from the Moon, and the Historic Science Centre holds a letter from Neil Armstrong acknowledging their contribution to science. Today the story carries on through I-LOFAR.
-        </p>
+        <div className="reveal mt-16 grid gap-10 border-t border-ink/10 pt-12 md:grid-cols-[1.2fr_1fr] md:items-center">
+          <p className="text-lg leading-relaxed text-ink/75">
+            The 4th Earl of Rosse made pioneering measurements of heat from the Moon, work later recognised in the era of the Apollo 11 Moon landing. Neil Armstrong wrote to the family to thank them, and his letter is on display at Birr Castle today. Birr now joins that past to science happening today, through Ireland's Historic Science Centre and I-LOFAR.
+          </p>
+          <blockquote className="border-l border-gold pl-6 font-display text-3xl italic text-slate-ink md:text-4xl">
+            “Contribution to science.”
+            <footer className="mt-3 font-sans text-xs not-italic tracking-[0.25em] uppercase text-ink/55">Neil Armstrong, writing to the Parsons family</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Glance() {
+  return (
+    <section className="bg-white py-20 md:py-24">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-[1fr_2fr] md:px-10">
+        <div className="reveal">
+          <p className="eyebrow">At a glance</p>
+          <h2 className="mt-4 font-display text-4xl leading-tight text-slate-ink md:text-5xl">{programme.dates}</h2>
+          <img src={img('students-steps')} alt="Two students on the Castle steps looking out towards the Great Telescope" loading="lazy" className="mt-8 hidden aspect-[3/4] w-full object-cover md:block" />
+        </div>
+        <dl className="grid gap-px self-start bg-ink/10 sm:grid-cols-2">
+          {atAGlance.map((g, i) => (
+            <div key={g.label} className={`reveal bg-white p-6 ${i === atAGlance.length - 1 && atAGlance.length % 2 ? 'sm:col-span-2' : ''}`} style={{ transitionDelay: `${(i % 2) * 80}ms` }}>
+              <dt className="text-xs tracking-[0.3em] uppercase text-gold">{g.label}</dt>
+              <dd className="mt-2 font-display text-2xl leading-snug text-slate-ink">{g.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
@@ -280,7 +319,7 @@ function Programme() {
             <h2 className="mt-4 font-display text-5xl md:text-7xl">Ten days.</h2>
           </div>
           <p className="max-w-md text-cream/70">
-            Scientific and family heritage first, then two of Ireland's great excursions, field science and cultural exchange, ending in presentations and the Birr Castle Scholars Award.
+            Practical science, fieldwork, specialist-led sessions and team challenges, with days out to the Cliffs of Moher, the Slieve Bloom Mountains and Trinity College Dublin.
           </p>
         </div>
 
@@ -309,14 +348,14 @@ function Programme() {
             <p className="font-display text-8xl leading-none text-gold/40">{String(d.day).padStart(2, '0')}</p>
             <h3 className="mt-2 font-display text-4xl">{d.theme}</h3>
             <dl className="mt-8 space-y-6">
-              <div className="border-t border-cream/15 pt-4">
-                <dt className="text-xs tracking-[0.3em] uppercase text-gold-soft">Morning</dt>
-                <dd className="mt-2 text-lg text-cream/85">{d.am}</dd>
-              </div>
-              <div className="border-t border-cream/15 pt-4">
-                <dt className="text-xs tracking-[0.3em] uppercase text-gold-soft">Afternoon</dt>
-                <dd className="mt-2 text-lg text-cream/85">{d.pm}</dd>
-              </div>
+              {([['Morning', d.am], ['Afternoon', d.pm]] as const).map(([label, items]) => (
+                <div key={label} className="border-t border-cream/15 pt-4">
+                  <dt className="text-xs tracking-[0.3em] uppercase text-gold-soft">{label}</dt>
+                  {items.map((t) => (
+                    <dd key={t} className="mt-2 text-lg text-cream/85">{t}</dd>
+                  ))}
+                </div>
+              ))}
             </dl>
             <div className="mt-8 flex gap-3">
               <button onClick={() => setSel((sel + 9) % 10)} className="arrow" aria-label="Previous day">←</button>
@@ -325,50 +364,94 @@ function Programme() {
           </div>
         </div>
 
-        <div className="mt-16 grid gap-8 border-t border-cream/15 pt-10 md:grid-cols-2">
-          <p className="reveal text-cream/75">
-            <span className="font-display text-2xl text-cream">Evenings.</span> Irish music, Birr Theatre &amp; Arts Centre, quizzes, science games, photography challenges and relaxed time together, to make friends and reflect on the day.
-          </p>
-          <p className="reveal text-cream/75">
-            <span className="font-display text-2xl text-cream">And more.</span> A Kinnitty treasure hunt, photography and media challenges and group games. The order of days adapts to the weather and final programme dates.
-          </p>
+        <div className="mt-16 grid gap-10 border-t border-cream/15 pt-10 md:grid-cols-[1fr_2fr]">
+          <h3 className="reveal font-display text-3xl">Culture &amp; personal development</h3>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {culture.map((c) => (
+              <li key={c} className="reveal flex gap-3 text-cream/75"><span className="text-gold">—</span>{c}</li>
+            ))}
+          </ul>
         </div>
+        <p className="mt-10 text-sm text-cream/50">The programme order may be adjusted according to weather and operational requirements.</p>
       </div>
     </section>
   );
 }
 
 function Gallery() {
-  const imgs = ['archery', 'library-session', 'castle-tree', 'shannon-boat', 'leviathan-painting', 'ambassador-garden'];
+  const imgs = ['archery', 'castle-tree', 'great-telescope', 'students-steps', 'castle-garden', 'offaly-sunrise'];
   return (
     <section aria-label="Gallery" className="overflow-hidden bg-cream py-6">
       <div className="marquee flex gap-4">
         {[...imgs, ...imgs].map((n, i) => (
-          <img key={i} src={img(n)} alt="" aria-hidden={i >= imgs.length} loading="lazy" className="h-56 w-auto shrink-0 object-cover md:h-80" />
+          <img key={i} src={img(n)} alt="" aria-hidden="true" loading="lazy" className="h-56 w-auto shrink-0 object-cover md:h-80" />
         ))}
       </div>
     </section>
   );
 }
 
-function People() {
+function Experts() {
   return (
-    <section id="people" className="bg-cream py-24 md:py-32">
+    <section id="people" className="bg-white py-24 md:py-32">
       <div className="mx-auto grid max-w-7xl gap-16 px-5 md:grid-cols-[1fr_1.2fr] md:px-10">
         <div className="reveal">
           <p className="eyebrow">Learn from Birr's experts</p>
           <h2 className="mt-4 font-display text-4xl leading-tight text-slate-ink md:text-6xl">Taught by the people who know Birr best.</h2>
-          <img src={img('library-session')} alt="A session in the Birr Castle library" loading="lazy" className="mt-10 w-full object-cover" />
+          <p className="mt-6 text-lg leading-relaxed text-ink/75">
+            Sessions are led by specialists in the science, history and life of Birr, many of whom have spent years working with the Castle, its collections and its demesne.
+          </p>
+          <img src={img('library-session')} alt="A specialist-led session in the Birr Castle library" loading="lazy" className="mt-10 w-full object-cover" />
         </div>
         <div>
           <ul className="divide-y divide-ink/10 border-y border-ink/10">
-            {experts.map((e, i) => (
-              <li key={e.name} className="reveal grid gap-1 py-5 md:grid-cols-[1.1fr_1fr] md:gap-6" style={{ transitionDelay: `${i * 40}ms` }}>
-                <span className="font-display text-xl text-slate-ink">{e.name}</span>
-                <span className="text-ink/65">{e.field}</span>
+            {expertise.map((e, i) => (
+              <li key={e.field} className="reveal flex items-baseline gap-6 py-5" style={{ transitionDelay: `${i * 40}ms` }}>
+                <span className="w-8 shrink-0 font-display text-xl text-gold/70">{String(i + 1).padStart(2, '0')}</span>
+                <span>
+                  <span className="block font-display text-2xl text-slate-ink">{e.field}</span>
+                  {e.name && <span className="text-ink/65">{e.name}</span>}
+                </span>
               </li>
             ))}
           </ul>
+          <p className="reveal mt-6 text-sm text-ink/55">Full details of programme contributors will be added here once confirmed.</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Learning() {
+  return (
+    <section id="learning" className="bg-cream py-24 md:py-32">
+      <div className="mx-auto grid max-w-7xl gap-16 px-5 md:grid-cols-[1fr_1.2fr] md:px-10">
+        <div className="reveal">
+          <p className="eyebrow">How students learn</p>
+          <h2 className="mt-4 font-display text-4xl leading-tight text-slate-ink md:text-6xl">Practical science, fieldwork and team challenges.</h2>
+          <p className="mt-6 text-lg leading-relaxed text-ink/75">
+            The programme brings together astronomy, engineering, ecology, history and culture, and the relationship between scientific discovery and more than 400 years of Parsons family history at Birr.
+          </p>
+          <img src={img('leviathan-painting')} alt="A historic painting of the Great Telescope under construction at Birr" loading="lazy" className="mt-10 w-full object-cover" />
+        </div>
+        <div>
+          <div className="reveal">
+            <p className="eyebrow">The final Birr experience</p>
+            <p className="mt-4 text-lg leading-relaxed text-ink/80">
+              Working in teams of three, students choose one of four themes and develop their investigation across all ten days.
+            </p>
+            <ol className="mt-8 grid grid-cols-2 gap-px bg-ink/10">
+              {projectThemes.map((t, i) => (
+                <li key={t} className="bg-cream p-6">
+                  <span className="font-display text-3xl text-gold/70">{i + 1}</span>
+                  <p className="mt-2 font-display text-2xl text-slate-ink">{t}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-8 leading-relaxed text-ink/75">
+              Throughout the programme, students keep a journal of their observations, practical investigations and project work. Together with their final presentation, it gives a structured record of their learning and forms the basis of their assessment. The programme ends with the Birr Science &amp; Culture Challenge, the Birr Castle Scholars Award and a personal letter from Lord Oxmantown.
+            </p>
+          </div>
           <div className="reveal mt-14">
             <p className="eyebrow">What students take home</p>
             <div className="mt-5 flex flex-wrap gap-2">
@@ -376,10 +459,32 @@ function People() {
                 <span key={t} className="border border-gold/60 px-4 py-2 text-sm text-slate-ink">{t}</span>
               ))}
             </div>
-            <p className="mt-6 text-ink/70 leading-relaxed">
-              Skills that matter more and more for young people growing up, studying and working in the AI era. Students also take part in a China–Ireland Cultural Exchange with a senior representative from the Chinese Embassy in Ireland.
-            </p>
+            <p className="mt-5 text-ink/70">Skills that matter for young people growing up in the AI era.</p>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function China() {
+  return (
+    <section id="china" className="bg-slate-ink text-cream">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:grid-cols-[1fr_1.1fr] md:items-center md:px-10 md:py-32">
+        <figure className="reveal">
+          <img src={img('ambassador-2026')} alt="His Excellency Zhao Xiyuan, Chinese Ambassador to Ireland, in the library at Birr Castle" loading="lazy" className="w-full object-cover" />
+          <figcaption className="mt-3 text-sm text-cream/60">His Excellency Zhao Xiyuan, Chinese Ambassador to Ireland, visiting Birr, August 2026.</figcaption>
+        </figure>
+        <div className="reveal">
+          <p className="eyebrow text-gold-soft">Birr and China</p>
+          <h2 className="mt-4 font-display text-4xl leading-tight md:text-6xl">A friendship that began with seeds, in 1935.</h2>
+          <p className="mt-6 text-lg leading-relaxed text-cream/80">
+            Birr's connection with China dates back to 1935, when the 6th Earl of Rosse developed a friendship with the pioneering Chinese botanist Hu Xiansu. Their exchange of seeds and plants began a botanical relationship whose legacy can still be seen in the gardens today.
+          </p>
+          <blockquote className="mt-10 border-l border-gold pl-6 font-display text-3xl italic">
+            “Deeply moving.”
+            <footer className="mt-3 font-sans text-xs not-italic tracking-[0.25em] uppercase text-cream/55">His Excellency Zhao Xiyuan, on the family's bond with China</footer>
+          </blockquote>
         </div>
       </div>
     </section>
@@ -394,15 +499,12 @@ function Care() {
         <div className="px-5 py-20 md:px-16 md:py-28">
           <div className="reveal max-w-lg">
             <p className="eyebrow">A home away from home</p>
-            <h2 className="mt-4 font-display text-4xl leading-tight text-slate-ink md:text-5xl">Settled, supported and well looked after.</h2>
+            <h2 className="mt-4 font-display text-4xl leading-tight text-slate-ink md:text-5xl">Comfortable, supported and well cared for.</h2>
             <p className="mt-6 text-ink/75 leading-relaxed">
-              Students stay at Giltraps in Kinnitty, a welcoming village at the foot of the Slieve Bloom Mountains, 15 to 20 minutes from Birr Castle. One consistent base helps a small group settle in and feel at home.
-            </p>
-            <p className="mt-4 text-ink/75 leading-relaxed">
-              Experienced adults support students throughout, with appropriate supervision during activities, excursions and residential time. Dietary needs, allergies and medical needs are discussed with families before arrival.
+              Students stay at Giltraps in Kinnitty, a welcoming village at the foot of the Slieve Bloom Mountains, about 15 to 20 minutes from Birr. One consistent residential base helps students settle in and enjoy a small, supportive group.
             </p>
             <h3 className="mt-10 text-xs tracking-[0.3em] uppercase text-gold">What's included</h3>
-            <ul className="mt-4 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
+            <ul className="mt-4 space-y-2">
               {included.map((x) => (
                 <li key={x} className="flex gap-3 text-ink/80"><span className="text-gold">—</span>{x}</li>
               ))}
@@ -412,15 +514,15 @@ function Care() {
       </div>
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 md:grid-cols-2 md:px-10">
         <div className="reveal">
-          <h3 className="font-display text-3xl text-slate-ink">Medical support &amp; insurance</h3>
+          <h3 className="font-display text-3xl text-slate-ink">Student safety &amp; care</h3>
           <p className="mt-3 text-ink/70 leading-relaxed">
-            Local medical support is available, with clear procedures if a student becomes unwell. Parents or guardians arrange medical and travel insurance for the full programme, share any medical conditions, medication or support needs in advance, and provide proof of cover before arrival.
+            Students are supervised throughout scheduled activities, excursions and residential time, with two accompanying teachers travelling with each group. Activities are planned with care for age, location, weather and equipment, and all programme transport, including airport transfers, is arranged for the group. Families provide medical, emergency and dietary information before arrival so the right support can be put in place.
           </p>
         </div>
         <div className="reveal">
-          <h3 className="font-display text-3xl text-slate-ink">Safety &amp; transport</h3>
+          <h3 className="font-display text-3xl text-slate-ink">Medical support &amp; insurance</h3>
           <p className="mt-3 text-ink/70 leading-relaxed">
-            Activities and excursions are planned with appropriate supervision and with age, location, weather and equipment in mind. Airport transfers and programme transport are arranged as part of the residential experience.
+            Parents or guardians arrange suitable medical and travel insurance for the full programme, and share details of any medical conditions, medication or additional support needs in advance. Proof of cover will be requested before arrival.
           </p>
         </div>
       </div>
@@ -433,19 +535,25 @@ function Ireland() {
     <section id="ireland" className="relative bg-slate-ink text-cream">
       <img src={img('cliffs-of-moher')} alt="The Cliffs of Moher on the Wild Atlantic Way" loading="lazy" className="h-[55vh] w-full object-cover" />
       <div className="mx-auto max-w-7xl px-5 py-24 md:px-10">
-        <div className="reveal max-w-2xl">
-          <p className="eyebrow text-gold-soft">Why Ireland</p>
-          <h2 className="mt-4 font-display text-4xl leading-tight md:text-6xl">An exceptional choice for international students.</h2>
+        <div className="reveal grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-end">
+          <div>
+            <p className="eyebrow text-gold-soft">Why Ireland</p>
+            <h2 className="mt-4 font-display text-4xl leading-tight md:text-6xl">An exceptional choice for international students.</h2>
+          </div>
+          <figure>
+            <img src={img('higgins-visit')} alt="Former President Michael D. Higgins visiting Birr" loading="lazy" className="w-full object-cover" />
+            <figcaption className="mt-2 text-sm text-cream/60">Former President Michael D. Higgins visiting Birr.</figcaption>
+          </figure>
         </div>
-        <ol className="mt-14 grid gap-px bg-cream/10 md:grid-cols-5">
+        <div className="mt-14 grid gap-px bg-cream/10 sm:grid-cols-2 md:grid-cols-3">
           {whyIreland.map((w, i) => (
-            <li key={w.title} className="reveal bg-slate-ink p-6 md:pr-8" style={{ transitionDelay: `${i * 80}ms` }}>
-              <span className="font-display text-4xl text-gold/70">{i + 1}</span>
-              <h3 className="mt-4 font-display text-2xl">{w.title}</h3>
+            <div key={w.title} className="reveal bg-slate-ink p-6 md:p-8" style={{ transitionDelay: `${(i % 3) * 80}ms` }}>
+              <p className="text-xs tracking-[0.3em] uppercase text-gold-soft">{w.title}</p>
+              <p className="mt-3 font-display text-6xl text-cream">{w.value}</p>
               <p className="mt-3 text-sm leading-relaxed text-cream/70">{w.text}</p>
-            </li>
+            </div>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
   );
@@ -454,15 +562,11 @@ function Ireland() {
 function Finale() {
   return (
     <section className="relative overflow-hidden">
-      <img src={img('castle-evening')} alt="Birr Castle at dusk" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+      <img src={img('castle-evening')} alt="Birr Castle" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-slate-ink/65" />
       <div className="relative mx-auto max-w-4xl px-5 py-32 text-center text-cream md:py-44">
-        <p className="reveal eyebrow text-gold-soft">The final Birr experience</p>
-        <p className="reveal mt-6 font-display text-3xl leading-snug md:text-5xl">
+        <p className="reveal font-display text-3xl leading-snug md:text-5xl">
           A remarkable past.<br />Science happening today.<br />Inspiration for what comes next.
-        </p>
-        <p className="reveal mx-auto mt-8 max-w-2xl text-cream/80 leading-relaxed">
-          In the Birr Science &amp; Culture Challenge, students bring together what they've found across science, history, nature and culture, present their ideas, and receive the Birr Castle Scholars Award.
         </p>
       </div>
     </section>
@@ -472,29 +576,26 @@ function Finale() {
 function Enquire() {
   return (
     <section id="enquire" className="bg-cream py-24 md:py-32">
-      <div className="mx-auto grid max-w-7xl gap-16 px-5 md:grid-cols-2 md:px-10">
+      <div className="mx-auto grid max-w-7xl gap-16 px-5 md:grid-cols-[1fr_1.15fr] md:px-10">
         <div className="reveal">
           <p className="eyebrow">Planning your visit</p>
-          <h2 className="mt-4 font-display text-5xl leading-tight text-slate-ink md:text-6xl">Places are limited to fifteen.</h2>
+          <h2 className="mt-4 font-display text-5xl leading-tight text-slate-ink md:text-6xl">Fifteen places. {programme.dates}.</h2>
           <p className="mt-6 text-lg text-ink/75 leading-relaxed">
-            Contact us for programme dates, prices and booking information. A 25% deposit secures a place, and bookings confirmed by 31 January 2027 receive a 15% early-booking discount.
+            Places are limited to a maximum of 15 students for the inaugural programme. Contact us for prices and booking information.
           </p>
-          <img src={img('castle-meadow')} alt="Birr Castle across the summer meadow" loading="lazy" className="mt-10 w-full object-cover" />
+          <div className="mt-10 grid gap-8 sm:grid-cols-2">
+            {contacts.map((c) => (
+              <div key={c.email} className="border-t border-gold/50 pt-4">
+                <p className="font-display text-2xl text-slate-ink">{c.name}</p>
+                <p className="mt-1 text-sm text-ink/60">{c.role}</p>
+                <a href={`mailto:${c.email}?subject=Birr%20Academy%20enquiry`} className="mt-3 block text-slate-ink underline decoration-gold underline-offset-4 hover:text-gold">{c.email}</a>
+                {c.phone && <a href={`tel:${c.phone.replace(/[^+\d]/g, '')}`} className="mt-1 block text-ink/75 hover:text-gold">{c.phone}</a>}
+              </div>
+            ))}
+          </div>
         </div>
-        <div className="space-y-6 md:pt-16">
-          {contacts.map((c) => (
-            <div key={c.email} className="reveal border border-gold/50 bg-white p-8">
-              <p className="font-display text-3xl text-slate-ink">{c.name}</p>
-              <p className="mt-1 text-sm text-ink/60">{c.role}</p>
-              <a href={`mailto:${c.email}?subject=Birr%20Castle%20Academy%20enquiry`} className="mt-6 block text-lg text-slate-ink underline decoration-gold underline-offset-4 hover:text-gold">
-                {c.email}
-              </a>
-              {c.phone && (
-                <a href={`tel:${c.phone.replace(/\s/g, '')}`} className="mt-2 block text-ink/75 hover:text-gold">{c.phone}</a>
-              )}
-            </div>
-          ))}
-          <a href={`mailto:${contacts[0].email}?subject=Birr%20Castle%20Academy%20enquiry`} className="reveal btn-dark inline-block">Send an enquiry</a>
+        <div className="reveal">
+          <EnquiryForm />
         </div>
       </div>
     </section>
@@ -508,14 +609,14 @@ function Footer() {
         <div className="flex items-center gap-4">
           <img src="/img/crest.png" alt="" className="h-14 w-14 object-contain" />
           <div>
-            <p className="font-display text-xl tracking-[0.15em] uppercase text-cream">Birr Castle Academy</p>
+            <p className="font-display text-xl tracking-[0.15em] uppercase text-cream">Birr Academy <span className="normal-case tracking-normal italic text-gold-soft">at Birr Castle</span></p>
             <p className="font-display italic">A legacy of innovation. A tradition of hospitality.</p>
           </div>
         </div>
         <div className="text-sm md:text-right">
           <p>Birr Castle, Birr, County Offaly, Ireland</p>
           <a href="https://www.spiritofbirr.com" className="hover:text-cream">spiritofbirr.com</a>
-          <p className="mt-2 text-cream/40">© {new Date().getFullYear()} Birr Castle Academy</p>
+          <p className="mt-2 text-cream/40">© {new Date().getFullYear()} Birr Academy at Birr Castle</p>
         </div>
       </div>
     </footer>
@@ -534,9 +635,12 @@ export default function App() {
         <Stats />
         <Whirlpool />
         <Legacy />
+        <Glance />
         <Programme />
         <Gallery />
-        <People />
+        <Experts />
+        <Learning />
+        <China />
         <Care />
         <Ireland />
         <Finale />

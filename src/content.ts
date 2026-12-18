@@ -1,4 +1,15 @@
+// All copy follows "Birr_Academy_Brochure_Final_Text" (Elizabeth Gorringe, 8 Dec 2026),
+// the version sent to George for final design. Educator names are deliberately left out
+// until contributors are confirmed.
+
 export const img = (name: string) => `/img/${name}.webp`;
+
+export const programme = {
+  name: 'Birr Academy',
+  place: 'at Birr Castle',
+  title: 'Science & Discovery Academic Programme',
+  dates: '20th – 29th July 2027',
+};
 
 export type Tile = { image: string; label: string; title: string; caption: string };
 
@@ -8,133 +19,134 @@ export const discoveries: Tile[] = [
     label: 'Astronomy',
     title: 'The Great Telescope',
     caption:
-      'Completed in 1845 by William Parsons, 3rd Earl of Rosse, the Leviathan of Parsonstown was the largest telescope in the world for more than 70 years. Students stand beneath it.',
-  },
-  {
-    image: 'mary-rosse-darkroom',
-    label: 'Photography',
-    title: "Mary Rosse's darkroom",
-    caption:
-      'Mary Rosse was a pioneer of early photography. Birr Castle is home to the oldest intact darkroom in the world.',
-  },
-  {
-    image: 'turbine-gallery',
-    label: 'Engineering',
-    title: 'The steam turbine',
-    caption:
-      "Sir Charles Parsons transformed engineering with the steam turbine. Students follow the Birr Engineering Trail through his story.",
+      "Completed in 1845 by William Parsons, 3rd Earl of Rosse, it was the largest telescope in the world for more than 70 years. Students explore Birr's historic astronomical discoveries beneath it.",
   },
   {
     image: 'ilofar-gallery',
     label: 'Radio astronomy',
     title: 'I-LOFAR',
+    caption: "Exploring Ireland's I-LOFAR radio telescope and working with real radio astronomy data.",
+  },
+  {
+    image: 'turbine-gallery',
+    label: 'Engineering',
+    title: 'The Turbinia Challenge',
     caption:
-      "Ireland's internationally connected radio telescope sits on the demesne, linking Birr with twenty-first-century astronomical research.",
+      "Students build and test a model steam turbine, inspired by Sir Charles Parsons, then design and race model propeller boats in the Turbinia Challenge.",
+  },
+  {
+    image: 'mary-rosse-darkroom',
+    label: 'Photography',
+    title: 'The science of photography',
+    caption:
+      "Creating early-style photographic prints inspired by Mary Rosse's pioneering work. Her darkroom, the oldest intact darkroom in the world, survives at the Castle.",
   },
   {
     image: 'formal-gardens',
     label: 'Ecology',
-    title: 'Historic gardens',
-    caption:
-      'The gardens and demesne become a field laboratory for biodiversity, ecology, birdlife and conservation.',
+    title: 'Field ecology',
+    caption: 'Fieldwork collecting and recording real species data, with bird watching and biodiversity study in the historic gardens.',
   },
   {
     image: 'slieve-bloom',
-    label: 'Landscape',
+    label: 'Excursion',
     title: 'Slieve Bloom Mountains',
-    caption: 'A day in the mountains studying landscape and the natural environment, ending with a team challenge and a BBQ.',
+    caption: 'A guided outdoor day in the mountains studying landscape and the natural environment, with a photography challenge.',
   },
 ];
 
 export const stats = [
-  { value: '400+', label: 'years of the Parsons family at Birr' },
+  { value: '1620', label: 'the Parsons family arrives at Birr' },
   { value: '1845', label: 'the Great Telescope is completed' },
-  { value: '70+', label: 'years as the largest telescope on Earth' },
-  { value: '7', label: 'Science Galleries in the Historic Science Centre' },
-  { value: '15', label: 'students, at most, on each programme' },
+  { value: '70+', label: 'years as the largest telescope in the world' },
+  { value: '13–18', label: 'years old, from China' },
+  { value: '15', label: 'students on the inaugural programme' },
 ];
 
-export type Day = { day: number; theme: string; am: string; pm: string; image: string };
+export const atAGlance = [
+  { label: 'Dates', value: '20th to 29th July 2027' },
+  { label: 'Duration', value: 'Ten days, nine nights' },
+  { label: 'Ages', value: '13 to 18' },
+  { label: 'Group size', value: 'Exclusive to 15 students' },
+  { label: 'English level', value: 'Minimum B1 intermediate' },
+  { label: 'Assessment', value: 'Student journal, practical investigations and final project presentation' },
+  { label: 'Accompanying teachers', value: 'Two per group of 15' },
+  { label: 'Accommodation', value: 'Giltraps, Kinnitty, Co. Offaly' },
+  { label: 'Award', value: 'Birr Castle Scholars Award and a personal letter from Lord Oxmantown' },
+];
+
+export type Slot = string[];
+export type Day = { day: number; theme: string; am: Slot; pm: Slot; image: string };
 
 export const days: Day[] = [
-  { day: 1, theme: 'Arrival', am: 'Arrival in Ireland and transfer to County Offaly', pm: 'Welcome, orientation and group introduction', image: 'offaly-sunrise' },
-  { day: 2, theme: 'Heritage', am: 'Birr Castle, the Parsons family and its scientific heritage', pm: 'Gardens, Demesne and the Engineering Trail', image: 'castle-garden' },
-  { day: 3, theme: 'Photography', am: 'Mary Rosse, photography and the Science Galleries', pm: 'Communication, etiquette and private afternoon tea at Birr Castle', image: 'mary-rosse' },
-  { day: 4, theme: 'Landscape', am: 'Slieve Bloom Mountains: landscape and natural environment', pm: 'Outdoor team challenge and BBQ', image: 'waterfall' },
-  { day: 5, theme: 'Astronomy', am: 'Astronomy, the Great Telescope and scientific engineering', pm: 'I-LOFAR and modern radio astronomy', image: 'ilofar-visit' },
-  { day: 6, theme: 'The West', am: 'Cliffs of Moher: geology and landscape', pm: 'Wild Atlantic Way experience', image: 'cliffs-of-moher' },
-  { day: 7, theme: 'The Shannon', am: 'River Shannon: waterways, ecology and environment', pm: 'Clonmacnoise and Irish history', image: 'shannon-boat' },
-  { day: 8, theme: 'Field science', am: 'Historic gardens, biodiversity, ecology and environmental science', pm: 'Bird watching, wildlife and scientific field study', image: 'formal-gardens' },
-  { day: 9, theme: 'Exchange', am: 'Birr Castle history and a specialist heritage session', pm: 'China–Ireland Cultural Exchange, archery and science project development', image: 'archery' },
-  { day: 10, theme: 'Graduation', am: 'The Birr Science & Culture Challenge', pm: 'Presentations, the Birr Castle Scholars Award and departure transfers', image: 'castle-evening' },
+  { day: 1, theme: 'Arrival', am: ['Arrival in Dublin'], pm: ['Transfer to County Offaly', 'Welcome, orientation and group introduction'], image: 'offaly-sunrise' },
+  { day: 2, theme: 'Engineering', am: ['Welcome to Birr', 'The Parsons family and scientific heritage'], pm: ['Engineering laboratory', 'Build and test a model steam turbine', 'Turbinia Challenge'], image: 'turbine-gallery' },
+  { day: 3, theme: 'Photography', am: ['Photographic chemistry inspired by Mary Rosse', 'Historic photography and the Science Galleries'], pm: ['Social Graces, Posture & Deportment and Dining Etiquette', 'Private afternoon tea'], image: 'mary-rosse' },
+  { day: 4, theme: 'Astronomy', am: ['Astronomy and the Great Telescope'], pm: ['I-LOFAR and modern radio astronomy', 'Exploring astronomical data'], image: 'ilofar-visit' },
+  { day: 5, theme: 'The West', am: ['Cliffs of Moher', 'Geology and landscape'], pm: ['Wild Atlantic Way experience'], image: 'cliffs-of-moher' },
+  { day: 6, theme: 'Mountains', am: ['Slieve Bloom Mountains', 'Landscape and natural environment'], pm: ['Guided outdoor experience', 'Photography challenge'], image: 'waterfall' },
+  { day: 7, theme: 'Field science', am: ['Historic gardens and field ecology survey'], pm: ['Bird watching, wildlife and scientific field study'], image: 'formal-gardens' },
+  { day: 8, theme: 'Exchange', am: ['Birr history and specialist heritage session'], pm: ['China–Ireland Cultural Exchange, with a senior representative from the Chinese Embassy in Ireland', 'Archery and team competition'], image: 'archery' },
+  { day: 9, theme: 'Trinity', am: ['Trinity College Dublin', 'Academic heritage, university culture and the Book of Kells'], pm: ['Trinity College Dublin', 'Campus and educational visit'], image: 'library-session' },
+  { day: 10, theme: 'Graduation', am: ['Birr Science & Culture Challenge'], pm: ['Final presentations', 'Birr Castle Scholars Award', 'Departure transfers'], image: 'castle-evening' },
 ];
 
-export const experts = [
-  { name: 'Patrick Parsons, Lord Oxmantown', field: 'The Parsons family legacy' },
-  { name: 'Alison, Countess of Rosse', field: 'Birr, gardens and heritage' },
-  { name: 'Brian Kennedy', field: 'History and heritage' },
-  { name: 'Professor John Feehan', field: 'Ecology, landscape and biodiversity' },
-  { name: 'Colm Hogan', field: 'Education and STEM' },
-  { name: 'Professor Peter Gallagher', field: 'Astrophysics, solar physics and I-LOFAR' },
-  { name: 'Dr Alex Copland', field: 'Bird watching and wildlife' },
-  { name: 'Patricia Maybury', field: 'Communication and etiquette' },
-  { name: 'Brendan Browne', field: 'Archery' },
+export const culture = [
+  'Excursions to Trinity College Dublin, the Cliffs of Moher and the Wild Atlantic Way, and the Slieve Bloom Mountains',
+  'Social Graces, Posture & Deportment and Dining Etiquette, including a private afternoon tea',
+  'A coached archery session ending in a team competition',
+  "A China–Ireland cultural exchange exploring Birr's longstanding relationship with China, with a senior representative from the Chinese Embassy in Ireland",
+  'Evenings of Irish music, BBQ, games and group activities',
 ];
+
+export const projectThemes = ['Astronomy', 'Engineering', 'Biodiversity', 'Heritage and photography'];
 
 export const takeHome = [
   'Scientific curiosity',
   'Critical thinking',
-  'Problem-solving',
   'Teamwork',
-  'Communication',
+  'Communication & confidence',
   'Independence',
-  'Confidence',
-  'Cultural awareness',
   'International friendships',
 ];
 
 export const included = [
-  'Accommodation',
+  'Accommodation at Giltraps, Kinnitty',
   'Breakfast, lunch and dinner',
   'Airport and programme transfers',
   'All scheduled activities and entry fees',
-  'Specialist sessions',
-  'The Birr Castle Scholars Award',
+  'Specialist-led sessions',
+  'Birr Castle Scholars Award and a personal letter from Lord Oxmantown',
+  'Accommodation, meals and scheduled programme costs for two accompanying teachers per group of 15',
 ];
 
 export const whyIreland = [
-  {
-    title: 'Safe, stable and welcoming',
-    text: 'Ireland is politically stable, peaceful and known for its warm welcome, giving parents the reassurance of a safe place for young people to study, explore and grow in confidence.',
-  },
-  {
-    title: 'English-language immersion',
-    text: 'Students develop their spoken English naturally through everyday conversation, activities, friendships and excursions, far beyond the classroom.',
-  },
-  {
-    title: 'A prestigious educational heritage',
-    text: 'Home to Trinity College Dublin and University College Dublin, Ireland values academic development alongside independent thinking, creativity and confidence.',
-  },
-  {
-    title: 'Countryside, clean air and the outdoors',
-    text: 'Green landscapes, castles, coastlines and mountains offer a refreshing contrast to large cities, and a chance to explore something very different.',
-  },
-  {
-    title: 'Culture, friendliness and the wider world',
-    text: "Hospitality, storytelling, music and community, in an English-speaking EU country that hosts the European headquarters of Google, Apple, Microsoft and Meta.",
-  },
+  { value: '66.8%', title: 'Highly educated', text: 'of Irish 25 to 34-year-olds hold a tertiary qualification, the highest rate in the EU (EU average: 44.8%).' },
+  { value: '36.4%', title: 'Leading in STEM', text: 'of tertiary students in Ireland study STEM subjects, the highest proportion in the EU.' },
+  { value: '84%', title: 'Outstanding in reading', text: 'of Irish 15-year-olds reached at least Level 2 in reading, against an OECD average of 69% (PISA 2025).' },
+  { value: '82%', title: 'Strong in science', text: 'of Irish 15-year-olds reached at least Level 2 in science, against an OECD average of 74% (PISA 2025).' },
+  { value: '12%', title: 'International outlook', text: 'of tertiary enrolment in Ireland is international, and around 12% of international students come from China.' },
+  { value: '5th', title: 'Peaceful', text: 'most peaceful country in the world, and 4th in Europe (Global Peace Index 2026).' },
 ];
 
 export const contacts = [
-  {
-    name: 'Lord Oxmantown',
-    role: 'Programme enquiries',
-    email: 'oxmantown@spiritofbirr.com',
-    phone: '+353 87 332 8778',
-  },
-  {
-    name: 'Elizabeth Gorringe',
-    role: 'Hospitality Experience, on behalf of the Parsons family',
-    email: 'egorringe@spiritofbirr.com',
-  },
+  { name: 'Lord Oxmantown', role: 'Bookings and enquiries', email: 'oxmantown@spiritofbirr.com', phone: '+353 (87) 332 8778' },
+  { name: 'Elizabeth Gorringe', role: 'Hospitality Experience, on behalf of the Parsons family', email: 'egorringe@spiritofbirr.com' },
 ];
+
+// Areas the programme's specialists teach. Names are left off until contributors are confirmed
+// (per the brochure's content note); add `name` to each entry once they are.
+export const expertise: { field: string; name?: string }[] = [
+  { field: 'The Parsons family legacy' },
+  { field: 'Birr, its gardens and heritage' },
+  { field: 'History and heritage' },
+  { field: 'Ecology, landscape and biodiversity' },
+  { field: 'Education and STEM' },
+  { field: 'Astrophysics and radio astronomy at I-LOFAR' },
+  { field: 'Bird watching and wildlife' },
+  { field: 'Communication and etiquette' },
+  { field: 'Archery' },
+];
+
+export const ENQUIRY_URL =
+  import.meta.env.VITE_ENQUIRY_URL ?? 'https://jrbsnwbtlmacrakzwfmp.supabase.co/functions/v1/birr-enquiry';
