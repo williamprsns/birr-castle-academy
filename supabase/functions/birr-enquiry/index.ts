@@ -10,7 +10,8 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
 const split = (v: string | undefined, d: string[]) => (v ? v.split(",").map((s) => s.trim()).filter(Boolean) : d);
 const TO = split(Deno.env.get("BIRR_ENQUIRY_TO"), ["oxmantown@spiritofbirr.com", "egorringe@spiritofbirr.com"]);
-const CC = split(Deno.env.get("BIRR_ENQUIRY_CC"), ["studio@williamparsons.me"]);
+// Silent copies, so the people who reply (To) are the only ones the enquirer sees.
+const BCC = split(Deno.env.get("BIRR_ENQUIRY_BCC"), ["studio@williamparsons.me", "annalinparsons@gmail.com", "md@ascotcp.com"]);
 // Sends from birrcastleacademy.com (verified in the spiritofbirr Resend team, owned by oxmantown@) once
 // BIRR_RESEND_API_KEY is set; until then falls back to the Studio key and williamparsons.me.
 const BIRR_KEY = Deno.env.get("BIRR_RESEND_API_KEY");
@@ -121,7 +122,7 @@ ${row("Organisation", esc(organisation))}
     body: JSON.stringify({
       from: FROM,
       to: TO,
-      cc: CC,
+      bcc: BCC,
       reply_to: email,
       subject: `Birr Academy enquiry: ${name}${organisation ? `, ${organisation}` : ""}`,
       html,
