@@ -107,7 +107,7 @@ function Hero() {
           Ten days to discover more.
         </h1>
         <p className="hero-text fade-up delay-2 mt-6 max-w-xl text-lg text-cream/90 md:text-xl">
-          Birr Castle's first international programme, for ambitious, high-achieving students from China, aged 13 to 18.
+          Birr Castle's new international programme, for ambitious, high-achieving students from China, aged 13 to 18.
         </p>
         <div className="fade-up delay-3 mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 hero-text border-t border-gold/60 pt-6 text-xs md:text-sm tracking-[0.22em] uppercase text-cream/90">
           <span>{programme.dates}</span>
@@ -258,7 +258,7 @@ function Legacy() {
             <h2 className="mt-4 font-display text-4xl leading-tight text-slate-ink md:text-6xl">At Birr since 1620, and a habit of discovery.</h2>
           </div>
           <p className="text-lg leading-relaxed text-ink/75">
-            Birr Academy is Birr Castle's first international programme, building on its established education programmes for Irish schools. Across more than 400 years, the Parsons family has made discoveries in astronomy, photography and engineering that changed the way we understand the world.
+            Birr Academy is Birr Castle's new international programme, building on its established education programmes for Irish schools. Across more than 400 years, the Parsons family has made discoveries in astronomy, photography and engineering that changed the way we understand the world.
           </p>
         </div>
         <div className="mt-14 grid gap-8 md:grid-cols-3">
