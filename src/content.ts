@@ -59,8 +59,8 @@ export const stats = [
   { value: '1620', label: 'the Parsons family arrives at Birr' },
   { value: '1845', label: 'the Great Telescope is completed' },
   { value: '70+', label: 'years as the largest telescope in the world' },
-  { value: '13–18', label: 'years old, from China' },
-  { value: '15', label: 'students on the inaugural programme' },
+  { value: '1st', label: 'the oldest intact darkroom in the world' },
+  { value: '7', label: 'Science Galleries in the Historic Science Centre' },
 ];
 
 export const atAGlance = [

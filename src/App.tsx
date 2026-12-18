@@ -206,7 +206,7 @@ function Discover() {
 
 function Stats() {
   return (
-    <section className="bg-slate-ink py-16 text-cream md:py-20">
+    <section aria-label="Birr in numbers" className="border-t border-gold/30 bg-slate-ink py-12 text-cream md:py-14">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-10 px-5 md:grid-cols-5 md:px-10">
         {stats.map((s, i) => (
           <div key={s.label} className="reveal border-l border-gold/40 pl-5" style={{ transitionDelay: `${i * 90}ms` }}>
@@ -639,9 +639,9 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <Stats />
         <Discover />
         <Learning />
-        <Stats />
         <Whirlpool />
         <Legacy />
         <Glance />
