@@ -535,24 +535,29 @@ function Ireland() {
     <section id="ireland" className="relative bg-slate-ink text-cream">
       <img src={img('cliffs-of-moher')} alt="The Cliffs of Moher on the Wild Atlantic Way" loading="lazy" className="h-[55vh] w-full object-cover" />
       <div className="mx-auto max-w-7xl px-5 py-24 md:px-10">
-        <div className="reveal grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-end">
-          <div>
-            <p className="eyebrow text-gold-soft">Why Ireland</p>
-            <h2 className="mt-4 font-display text-4xl leading-tight md:text-6xl">An exceptional choice for international students.</h2>
-          </div>
-          <figure>
-            <img src={img('higgins-visit')} alt="Former President Michael D. Higgins visiting Birr" loading="lazy" className="w-full object-cover" />
-            <figcaption className="mt-2 text-sm text-cream/60">Former President Michael D. Higgins visiting Birr.</figcaption>
-          </figure>
+        <div className="reveal max-w-3xl">
+          <p className="eyebrow text-gold-soft">Why Ireland</p>
+          <h2 className="mt-4 font-display text-4xl leading-tight md:text-6xl">An exceptional choice for international students.</h2>
         </div>
-        <div className="mt-14 grid gap-px bg-cream/10 sm:grid-cols-2 md:grid-cols-3">
-          {whyIreland.map((w, i) => (
-            <div key={w.title} className="reveal bg-slate-ink p-6 md:p-8" style={{ transitionDelay: `${(i % 3) * 80}ms` }}>
-              <p className="text-xs tracking-[0.3em] uppercase text-gold-soft">{w.title}</p>
-              <p className="mt-3 font-display text-6xl text-cream">{w.value}</p>
-              <p className="mt-3 text-sm leading-relaxed text-cream/70">{w.text}</p>
+        <div className="mt-14 grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+          <figure className="reveal lg:sticky lg:top-28">
+            <div className="bg-cream p-3 shadow-[0_30px_60px_-30px_rgba(0,0,0,.7)] ring-1 ring-gold/60 md:p-4">
+              <img src={img('higgins-visit')} alt="Former President Michael D. Higgins at Birr Castle with Sir Bernard Lovell, Lady Rosse and Bridget Roden" loading="lazy" className="w-full object-cover" />
             </div>
-          ))}
+            <figcaption className="mt-4 border-l border-gold pl-4 text-cream/75">
+              <span className="block font-display text-xl text-cream">Former President Michael D. Higgins at Birr</span>
+              <span className="text-sm">With Sir Bernard Lovell, the pioneer of radio astronomy, Lady Rosse and Bridget Roden.</span>
+            </figcaption>
+          </figure>
+          <div className="grid gap-px bg-cream/10 sm:grid-cols-2">
+            {whyIreland.map((w, i) => (
+              <div key={w.title} className="reveal bg-slate-ink p-6 md:p-8" style={{ transitionDelay: `${(i % 2) * 80}ms` }}>
+                <p className="text-xs tracking-[0.3em] uppercase text-gold-soft">{w.title}</p>
+                <p className="mt-3 font-display text-6xl text-cream">{w.value}</p>
+                <p className="mt-3 text-sm leading-relaxed text-cream/70">{w.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
