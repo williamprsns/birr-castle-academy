@@ -90,16 +90,16 @@ function Hero() {
   return (
     <section id="top" className="relative h-[100svh] min-h-[620px] overflow-hidden bg-slate-ink">
       <img
-        src={img('hero-castle-telescope')}
-        alt="Birr Castle with the Great Telescope standing in the meadow beside it"
+        src={img('castle-garden')}
+        alt="Birr Castle in summer sunshine, above its flower borders"
         className="hero-img absolute inset-0 h-full w-full object-cover"
         fetchPriority="high"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-ink/55 via-slate-ink/5 to-slate-ink/85" />
+      <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-slate-ink/55 to-transparent" />
       {/* Soft shade rising from the bottom-left behind the text, so it reads on bright skies and pale stone. */}
       <div className="hero-scrim absolute inset-0" aria-hidden="true" />
       <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-16 md:px-10 md:pb-24">
-        <p className="hero-eyebrow fade-up text-sm md:text-base font-medium tracking-[0.3em] uppercase">
+        <p className="hero-eyebrow fade-up self-start bg-slate-ink/55 px-4 py-2.5 text-sm font-medium tracking-[0.3em] uppercase backdrop-blur-[2px] md:text-base">
           <span className="block">Birr Academy at Birr Castle</span>
           <span className="mt-1 block">Science &amp; Discovery Academic Programme</span>
         </p>
@@ -206,12 +206,12 @@ function Discover() {
 
 function Stats() {
   return (
-    <section aria-label="Birr in numbers" className="border-t border-gold/30 bg-slate-ink py-12 text-cream md:py-14">
+    <section aria-label="Birr in numbers" className="border-b border-gold/25 bg-cream py-12 md:py-14">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-10 px-5 md:grid-cols-5 md:px-10">
         {stats.map((s, i) => (
           <div key={s.label} className="reveal border-l border-gold/40 pl-5" style={{ transitionDelay: `${i * 90}ms` }}>
-            <p className="font-display text-5xl text-gold-soft md:text-6xl">{s.value}</p>
-            <p className="mt-2 max-w-[12rem] text-sm text-cream/75">{s.label}</p>
+            <p className="font-display text-5xl text-gold md:text-6xl">{s.value}</p>
+            <p className="mt-2 max-w-[12rem] text-sm text-ink/70">{s.label}</p>
           </div>
         ))}
       </div>
