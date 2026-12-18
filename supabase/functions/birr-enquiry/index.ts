@@ -11,7 +11,12 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 const split = (v: string | undefined, d: string[]) => (v ? v.split(",").map((s) => s.trim()).filter(Boolean) : d);
 const TO = split(Deno.env.get("BIRR_ENQUIRY_TO"), ["oxmantown@spiritofbirr.com", "egorringe@spiritofbirr.com"]);
 const CC = split(Deno.env.get("BIRR_ENQUIRY_CC"), ["studio@williamparsons.me"]);
-const FROM = Deno.env.get("BIRR_ENQUIRY_FROM") ?? "Birr Academy website <enquiries@williamparsons.me>";
+// Sends from birrcastleacademy.com (verified in the spiritofbirr Resend team, owned by oxmantown@) once
+// BIRR_RESEND_API_KEY is set; until then falls back to the Studio key and williamparsons.me.
+const BIRR_KEY = Deno.env.get("BIRR_RESEND_API_KEY");
+const FROM =
+  Deno.env.get("BIRR_ENQUIRY_FROM") ??
+  (BIRR_KEY ? "Birr Academy <enquiries@birrcastleacademy.com>" : "Birr Academy website <enquiries@williamparsons.me>");
 const ALLOWED = [
   /^https:\/\/(www\.)?birrcastleacademy\.com$/,
   /^https:\/\/(www\.)?birracademy\.ie$/,
@@ -79,7 +84,7 @@ Deno.serve(async (req) => {
   recent.push(now);
   hits.set(ip, recent);
 
-  const key = Deno.env.get("RESEND_API_KEY");
+  const key = BIRR_KEY ?? Deno.env.get("RESEND_API_KEY");
   if (!key) return reply({ error: "We couldn't send that just now. Please email oxmantown@spiritofbirr.com." }, 503);
 
   const row = (label: string, value: string) =>
