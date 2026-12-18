@@ -202,12 +202,25 @@ function Discover() {
 }
 
 function Stats() {
+  const item = (s: (typeof stats)[number], hidden = false) => (
+    <div key={(hidden ? 'b-' : 'a-') + s.label} aria-hidden={hidden || undefined} className="w-44 shrink-0 border-l border-gold/40 pl-4">
+      <p className="font-display text-4xl text-gold-soft">{s.value}</p>
+      <p className="mt-1.5 text-[13px] leading-snug text-cream/75">{s.label}</p>
+    </div>
+  );
   return (
-    <section aria-label="Birr in numbers" className="border-t border-gold/30 bg-slate-ink py-12 text-cream md:py-14">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-10 px-5 md:grid-cols-5 md:px-10">
+    <section aria-label="Birr in numbers" className="border-t border-gold/30 bg-slate-ink py-8 text-cream md:py-14">
+      {/* Phones: one row that drifts sideways and loops, so the numbers take little height. */}
+      <div className="stats-track overflow-hidden md:hidden">
+        <div className="stats-marquee flex gap-6 pr-6">
+          {stats.map((s) => item(s))}
+          {stats.map((s) => item(s, true))}
+        </div>
+      </div>
+      <div className="mx-auto hidden max-w-7xl grid-cols-5 px-10 md:grid">
         {stats.map((s, i) => (
           <div key={s.label} className="reveal border-l border-gold/40 pl-5" style={{ transitionDelay: `${i * 90}ms` }}>
-            <p className="font-display text-5xl text-gold-soft md:text-6xl">{s.value}</p>
+            <p className="font-display text-6xl text-gold-soft">{s.value}</p>
             <p className="mt-2 max-w-[12rem] text-sm text-cream/75">{s.label}</p>
           </div>
         ))}

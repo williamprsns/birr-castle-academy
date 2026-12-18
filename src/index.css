@@ -125,6 +125,19 @@ h1, h2, h3 {
   to { transform: translateX(-50%); }
 }
 
+.stats-marquee {
+  width: max-content;
+  animation: stats-loop 28s linear infinite;
+}
+.stats-track:active .stats-marquee { animation-play-state: paused; }
+@keyframes stats-loop {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stats-track { overflow-x: auto; }
+  .stats-marquee { animation: none; }
+}
+
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
